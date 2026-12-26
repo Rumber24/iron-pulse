@@ -1,0 +1,30 @@
+name: APK
+on: workflow_dispatch
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    timeout-minutes: 90
+    steps:
+      - uses: actions/checkout@v4
+      - name: Unzip
+        run: |
+          unzip -q IRON_PULSE_V10_APK_ready.zip
+          sed -i '/buildAppBundle = false;/a PlayerSettings.SetScriptingBackend(BuildTargetGroup.Android, ScriptingImplementation.IL2CPP); PlayerSettings.Android.targetArchitectures = AndroidArchitecture.ARM64;' IRON_PULSE_Integrated/Assets/IronPulse/Editor/IronPulseApkBuilder.cs
+      - uses: buildalon/unity-setup@v2
+        with:
+          build-targets: Android
+      - uses: buildalon/activate-unity-license@v2
+        with:
+          license: Personal
+          username: ${{ secrets.UNITY_USERNAME }}
+          password: ${{ secrets.UNITY_PASSWORD }}
+      - uses: buildalon/unity-action@v3
+        with:
+          build-target: Android
+          args: -quit -batchmode -nographics -executeMethod IronPulseApkBuilder.Build
+      - uses: actions/upload-artifact@v4
+        with:
+          name: IronPulse-APK
+          path: IRON_PULSE_Integrated/Build/IronPulse.apk
+          if-no-files-found: error
