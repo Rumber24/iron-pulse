@@ -10,8 +10,7 @@ jobs:
       - name: Unzip
         run: |
           unzip -q IRON_PULSE_V10_APK_ready.zip
-          printf 'm_EditorVersion: 2022.3.20f1\nm_EditorVersionWithRevision: 2022.3.20f1 (61c2feb0970d)\n' > IRON_PULSE_Integrated/ProjectSettings/ProjectVersion.txt
-          sed -i '/buildAppBundle = false;/a PlayerSettings.SetScriptingBackend(BuildTargetGroup.Android, ScriptingImplementation.IL2CPP); PlayerSettings.Android.targetArchitectures = AndroidArchitecture.ARM64;' IRON_PULSE_Integrated/Assets/IronPulse/Editor/IronPulseApkBuilder.cs
+          printf 'm_EditorVersion: 2022.3.62f3\nm_EditorVersionWithRevision: 2022.3.62f3 (96770f904ca7)\n' > IRON_PULSE_Integrated/ProjectSettings/ProjectVersion.txt
       - uses: buildalon/unity-setup@v3
         with:
           build-targets: Android
